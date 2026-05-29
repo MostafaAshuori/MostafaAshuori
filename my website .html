@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mostafa Ashouri · web design</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Inter (modern, clean) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    /* ----- RESET & VARIABLES ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0b0c10;
+      --surface-dark: #14161c;
+      --card-bg: #1e2128;
+      --primary: #bb86fc;        /* soft purple */
+      --primary-glow: rgba(187, 134, 252, 0.4);
+      --secondary: #03dac6;      /* teal accent */
+      --text-light: #f0f0f0;
+      --text-dim: #b0b4bf;
+      --border-dim: #2c2f36;
+      --grad-1: linear-gradient(145deg, #bb86fc, #03dac6);
+      --grad-2: linear-gradient(135deg, #1e2128 0%, #14161c 100%);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ----- TYPOGRAPHY & UTILS ----- */
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 100px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.02);
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      background: var(--grad-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+
+    .section-subhead {
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin-bottom: 3rem;
+      border-left: 4px solid var(--primary);
+      padding-left: 1.5rem;
+    }
+
+    /* ----- BUTTONS & CARDS ----- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      letter-spacing: 0.3px;
+    }
+
+    .btn:hover {
+      background: var(--primary);
+      color: #0b0c10;
+      box-shadow: 0 0 20px var(--primary-glow);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0b0c10;
+      border: none;
+      box-shadow: 0 4px 15px rgba(187, 134, 252, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #a06bdf;
+      box-shadow: 0 8px 25px rgba(187, 134, 252, 0.6);
+    }
+
+    /* card通用样式 */
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 32px 24px;
+      transition: var(--transition);
+      border: 1px solid var(--border-dim);
+      backdrop-filter: blur(2px);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 20px 30px -15px rgba(187, 134, 252, 0.2);
+    }
+
+    /* ----- HEADER / NAV ----- */
+    header {
+      padding: 24px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 12, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(187, 134, 252, 0.15);
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: var(--grad-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 6px 0;
+      color: var(--text-dim);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--grad-1);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* mobile nav */
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .nav-links {
+        gap: 24px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      section {
+        padding: 70px 0;
+      }
+    }
+
+    /* ----- HERO SECTION ----- */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      padding: 40px 0;
+    }
+
+    .hero-content {
+      max-width: 900px;
+    }
+
+    .hero-sub {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      display: block;
+      font-weight: 600;
+    }
+
+    .hero-name {
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      background: var(--grad-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .typed-wrap {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 600;
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .static-text {
+      color: var(--text-dim);
+    }
+
+    .dynamic-text {
+      color: var(--secondary);
+      border-right: 4px solid var(--primary);
+      padding-right: 10px;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      color: var(--text-dim);
+      max-width: 650px;
+      margin-bottom: 40px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* ----- SERVICES CARDS ----- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 40px 24px;
+      border: 1px solid var(--border-dim);
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .service-card i {
+      font-size: 3rem;
+      background: var(--grad-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 24px;
+    }
+
+    .service-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .service-card p {
+      color: var(--text-dim);
+    }
+
+    .service-card:hover {
+      border-color: var(--secondary);
+      transform: scale(1.02);
+    }
+
+    /* ----- PORTFOLIO GRID ----- */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .project-card {
+      background: var(--surface-dark);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border-dim);
+      transition: var(--transition);
+    }
+
+    .project-img {
+      height: 220px;
+      background: var(--grad-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border-dim);
+      transition: var(--transition);
+    }
+
+    .project-card:hover .project-img {
+      background: #1e2128;
+      color: var(--secondary);
+    }
+
+    .project-info {
+      padding: 25px;
+    }
+
+    .project-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .project-info p {
+      color: var(--text-dim);
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .project-link {
+      color: var(--primary);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .project-link i {
+      transition: transform 0.2s;
+    }
+
+    .project-link:hover i {
+      transform: translateX(5px);
+    }
+
+    /* ----- ABOUT ----- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-text p {
+      margin-bottom: 24px;
+      color: var(--text-dim);
+      font-size: 1.1rem;
+    }
+
+    .skill-bars {
+      margin-top: 30px;
+    }
+
+    .skill-item {
+      margin-bottom: 20px;
+    }
+
+    .skill-info {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      color: var(--text-light);
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #2a2e38;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--grad-1);
+      border-radius: 10px;
+      width: 0;
+      transition: width 0.8s ease;
+    }
+
+    .about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .stat-item {
+      background: var(--card-bg);
+      padding: 30px;
+      border-radius: 28px;
+      text-align: center;
+      border: 1px solid var(--border-dim);
+    }
+
+    .stat-item .number {
+      font-size: 3rem;
+      font-weight: 800;
+      background: var(--grad-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+    }
+
+    @media (max-width: 800px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ----- CONTACT SECTION ----- */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: var(--surface-dark);
+      border-radius: 40px;
+      padding: 50px;
+      border: 1px solid var(--border-dim);
+    }
+
+    .contact-info h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 30px 0;
+      color: var(--text-dim);
+    }
+
+    .contact-detail i {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .social-links a {
+      font-size: 1.8rem;
+      color: var(--text-dim);
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--primary);
+      transform: translateY(-5px);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 18px 22px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-dim);
+      border-radius: 50px;
+      font-family: inherit;
+      color: var(--text-light);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .input-group textarea {
+      border-radius: 30px;
+      resize: vertical;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+
+    .contact-form .btn {
+      align-self: flex-start;
+      border-radius: 50px;
+    }
+
+    @media (max-width: 700px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      color: var(--text-dim);
+      border-top: 1px solid var(--border-dim);
+    }
+
+    /* ----- ANIMATIONS & UTILS ----- */
+    .fade-up {
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo">M.A</a>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#portfolio">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO / HOME -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <span class="hero-sub">WEB DESIGNER & CREATOR</span>
+        <h1 class="hero-name">Mostafa Ashouri</h1>
+        <div class="typed-wrap">
+          <span class="static-text">I design</span>
+          <span class="dynamic-text" id="typed-word"></span>
+        </div>
+        <p class="hero-desc">Minimal, bold, and human‑centered interfaces. I craft digital experiences that leave a mark.</p>
+        <div class="hero-buttons">
+          <a href="#portfolio" class="btn btn-primary">View work <i class="fa-regular fa-arrow-right"></i></a>
+          <a href="#contact" class="btn">Let's talk</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">craft & code</h2>
+        <div class="section-subhead">What I bring to your digital projects — from concept to polished screen.</div>
+        <div class="services-grid">
+          <div class="service-card">
+            <i class="fa-solid fa-pen-nib"></i>
+            <h3>UI/UX design</h3>
+            <p>Wireframes, prototypes, and user flows with a focus on simplicity and conversion.</p>
+          </div>
+          <div class="service-card">
+            <i class="fa-solid fa-code"></i>
+            <h3>frontend dev</h3>
+            <p>Responsive, interactive websites using modern HTML/CSS/JS and frameworks.</p>
+          </div>
+          <div class="service-card">
+            <i class="fa-regular fa-object-group"></i>
+            <h3>webflow / no-code</h3>
+            <p>Fast, custom‑coded no‑code solutions for startups and creatives.</p>
+          </div>
+          <div class="service-card">
+            <i class="fa-regular fa-star"></i>
+            <h3>brand identity</h3>
+            <p>Visual identity, color systems, and design tokens for cohesive brands.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO / WORK -->
+    <section id="portfolio">
+      <div class="container">
+        <h2 class="section-title">selected work</h2>
+        <div class="section-subhead">Recent projects — each one a unique story of design & functionality.</div>
+        <div class="portfolio-grid">
+          <div class="project-card">
+            <div class="project-img"><i class="fa-regular fa-window-maximize"></i></div>
+            <div class="project-info">
+              <h3>Nova Bank</h3>
+              <p>Minimalist banking dashboard with dark mode and glassmorphism.</p>
+              <a href="#" class="project-link">case study <i class="fa-regular fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-img"><i class="fa-regular fa-mobile-notch"></i></div>
+            <div class="project-info">
+              <h3>Flux Studio</h3>
+              <p>Creative portfolio for a motion design studio — full of micro‑interactions.</p>
+              <a href="#" class="project-link">preview <i class="fa-regular fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-img"><i class="fa-regular fa-cart-shopping"></i></div>
+            <div class="project-info">
+              <h3>Urban Store</h3>
+              <p>E‑commerce UI with smooth animations and mobile‑first layout.</p>
+              <a href="#" class="project-link">details <i class="fa-regular fa-arrow-right"></i></a>
+            </div>
+          </div>
+          <div class="project-card">
+            <div class="project-img"><i class="fa-regular fa-cube"></i></div>
+            <div class="project-info">
+              <h3>3D configurator</h3>
+              <p>Interactive product viewer using Three.js and modern web tech.</p>
+              <a href="#" class="project-link">explore <i class="fa-regular fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">about me</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>I'm Mostafa, a web designer with a passion for blending code and aesthetics. Over the past 6+ years I've helped startups, agencies, and artists turn ideas into responsive, accessible websites.</p>
+            <p>My approach is minimal but bold — I believe great design is invisible, yet unforgettable. Based everywhere, working remotely with clients worldwide.</p>
+            <div class="skill-bars">
+              <div class="skill-item">
+                <div class="skill-info"><span>UI/UX design</span> <span>90%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info"><span>frontend (HTML/CSS/JS)</span> <span>88%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-info"><span>responsive & mobile</span> <span>95%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="number">6+</div>
+              <div>years of design</div>
+            </div>
+            <div class="stat-item">
+              <div class="number">50+</div>
+              <div>projects shipped</div>
+            </div>
+            <div class="stat-item">
+              <div class="number">12</div>
+              <div>happy clients</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">get in touch</h2>
+        <div class="section-subhead">Have a project in mind? Let’s create something remarkable.</div>
+        <div class="contact-container">
+          <div class="contact-info">
+            <h3>Let's talk</h3>
+            <p>I'm currently available for freelance or full‑time opportunities. Feel free to reach out.</p>
+            <div class="contact-detail">
+              <i class="fa-regular fa-envelope"></i>
+              <span>mostafa@ashouri.design</span>
+            </div>
+            <div class="contact-detail">
+              <i class="fa-regular fa-location-dot"></i>
+              <span>remote · worldwide</span>
+            </div>
+            <div class="social-links">
+              <a href="#"><i class="fa-brands fa-github"></i></a>
+              <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#"><i class="fa-brands fa-dribbble"></i></a>
+            </div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <div class="input-group">
+              <input type="text" placeholder="your name" required>
+            </div>
+            <div class="input-group">
+              <input type="email" placeholder="email address" required>
+            </div>
+            <div class="input-group">
+              <textarea rows="4" placeholder="tell me about your project..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send message <i class="fa-regular fa-paper-plane"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© <span id="currentYear"></span> Mostafa Ashouri — web design & code</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // ----- TYPING EFFECT -----
+      const words = ["beautiful websites.", "user interfaces.", "digital experiences.", "interactive stories."];
+      let i = 0;
+      let j = 0;
+      let currentWord = "";
+      let isDeleting = false;
+      const typedSpan = document.getElementById("typed-word");
+
+      function typeEffect() {
+        if (!typedSpan) return;
+        
+        if (i < words.length) {
+          if (!isDeleting && j <= words[i].length) {
+            currentWord = words[i].substring(0, j);
+            typedSpan.textContent = currentWord;
+            j++;
+          }
+
+          if (isDeleting && j <= words[i].length) {
+            currentWord = words[i].substring(0, j - 1);
+            typedSpan.textContent = currentWord;
+            j--;
+          }
+
+          if (!isDeleting && j === words[i].length + 1) {
+            isDeleting = true;
+            setTimeout(typeEffect, 1500); // pause before deleting
+            return;
+          }
+
+          if (isDeleting && j === 0) {
+            isDeleting = false;
+            i = (i + 1) % words.length;
+          }
+        }
+        setTimeout(typeEffect, isDeleting ? 60 : 100);
+      }
+      typeEffect();
+
+      // ----- SMOOTH SCROLL FOR NAV (prevent default only if needed) -----
+      const navLinks = document.querySelectorAll('.nav-links a');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if (targetId.startsWith('#')) {
+            e.preventDefault();
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) {
+              targetEl.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        });
+      });
+
+      // ----- DYNAMIC YEAR IN FOOTER -----
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+      // ----- FORM SUBMIT PREVENTION (demo) -----
+      const form = document.getElementById('contactForm');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('📬 Thanks for reaching out! (demo — no message actually sent)');
+          form.reset();
+        });
+      }
+
+      // optional: tiny active link highlight on scroll (very simple)
+      const sections = document.querySelectorAll('section[id]');
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 120;
+          if (scrollY >= sectionTop) {
+            current = section.getAttribute('id');
+          }
+        });
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
